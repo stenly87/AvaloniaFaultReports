@@ -1,0 +1,33 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:AvaloniaFaultReport.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaFaultReport.Views.FaultReportView"
+        x:DataType="viewModels:FaultReportViewModel"
+        Title="Создание запроса о неисправности"
+        WindowStartupLocation="CenterScreen"
+        Width="500"
+        Height="500">
+    <StackPanel>
+        <TextBox PlaceholderText="Заголовок" 
+                 Text="{Binding Title}"/>
+        <TextBox PlaceholderText="Сообщение" 
+                 Text="{Binding Message}" 
+                 AcceptsReturn="True" 
+                 MinHeight="100"/>
+        <ComboBox SelectedItem="{Binding Severity}"
+                  ItemsSource="{Binding Severities}"/>
+        <TextBox PlaceholderText="Номер кабинета"
+                 Text="{Binding Cabinet}"/>
+        <TextBlock Text="{Binding SuccessMessage}"
+                   Foreground="{Binding ForegroundMessage}"/>
+        <Button Content="Отправить отчет"
+                Command="{Binding SubmitReportCommand}"/>
+        
+        <Button Content="Посмотреть созданные отчеты" 
+                Command="{Binding ViewAllFaultReportsCommand}"
+                />
+    </StackPanel>
+</Window>

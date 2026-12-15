@@ -1,0 +1,23 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:AvaloniaFaultReport.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaFaultReport.Views.FaultReportListView"
+        x:DataType="viewModels:FaultReportListViewModel"
+        Title="Список сообщений о неисправностях">
+    <ListBox ItemsSource="{Binding Faults}">
+        <ListBox.ItemTemplate>
+            <DataTemplate>
+                <StackPanel>
+                    <TextBlock Text="{Binding Title}"/>
+                    <TextBlock TextWrapping="Wrap" Text="{Binding Description}"/>
+                    <TextBlock Text="{Binding CreatedAt, StringFormat=dd.MM.yyyy HH.mm.ss}"/>
+                    <TextBlock Text="{Binding Cabinet}"/>
+                    <TextBlock Text="{Binding User}"/>
+                </StackPanel>
+            </DataTemplate>
+        </ListBox.ItemTemplate>
+    </ListBox>
+</Window>
